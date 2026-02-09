@@ -1,0 +1,232 @@
+/* Estilos Globales y Reset */
+:root {
+    --color-papyrus: #f4e0c8; /* Arena clara/Crema */
+    --color-ocre-soft: #a38c6c; /* Ocre suave para contenedores */
+    --color-brown-dark: #7e5f3c; /* Marrón oscuro para texto */
+    --color-gold: #d4af37; /* Dorado para acentos */
+    --color-black: #000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cinzel', serif; /* Fuente de misterio */
+    background-color: var(--color-papyrus);
+    color: var(--color-brown-dark);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    /* Fondo con textura de papiro simple usando SVG data URI */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100"><defs><pattern id="papiro-texture" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 0,0 L 10,10 M 10,0 L 0,10" stroke="%23ebd8b7" stroke-width="0.5" /></pattern></defs><rect width="100%" height="100%" fill="url(%23papiro-texture)"/></svg>');
+}
+
+/* Contenedor Principal */
+.container {
+    background-color: var(--color-ocre-soft);
+    padding: 40px;
+    border: 10px solid var(--color-gold);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Tipografía */
+h1 {
+    color: var(--color-gold);
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: var(--color-gold);
+    font-size: 2em;
+    margin-top: 20px;
+}
+
+.papiro-texto {
+    font-family: 'Cormorant Garamond', serif; /* Fuente secundaria legible */
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.clue-area {
+    margin: 20px 0;
+    padding: 15px;
+    border: 3px dashed var(--color-brown-dark);
+}
+
+.hieroglyph-display {
+    font-size: 5em;
+    margin: 10px 0;
+    line-height: 1;
+    color: var(--color-black); /* Jeroglíficos en negro para contraste */
+    transition: transform 0.5s ease-out;
+    cursor: default;
+}
+
+/* Inputs y Botones */
+.step {
+    margin-top: 20px;
+    padding: 15px;
+    border-top: 1px solid var(--color-brown-dark);
+    transition: opacity 0.3s ease-in-out;
+}
+
+input[type="text"], input[type="number"] {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid var(--color-brown-dark);
+    background-color: var(--color-papyrus);
+    color: var(--color-brown-dark);
+    font-size: 1em;
+    text-align: center;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    border-color: var(--color-gold);
+    outline: none;
+}
+
+button {
+    background-color: var(--color-gold);
+    color: var(--color-brown-dark);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+    box-shadow: 0 4px var(--color-brown-dark);
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+}
+
+button:hover {
+    background-color: #e6c568; /* Dorado más claro */
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 var(--color-brown-dark);
+}
+
+/* Mensajes y Transiciones */
+.error-message {
+    color: darkred;
+    font-weight: bold;
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    transition: opacity 0.5s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Pantalla Final */
+#final-screen {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+.final-message {
+    margin: 20px 0 30px;
+    font-size: 1.2em;
+}
+
+/* Modal de Compartir (QR) */
+.modal {
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s;
+}
+
+.modal-content {
+    background-color: var(--color-papyrus);
+    color: var(--color-brown-dark);
+    padding: 30px 40px;
+    border: 8px solid var(--color-gold);
+    border-radius: 5px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+.close-button {
+    color: var(--color-brown-dark);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+#qrcode {
+    margin: 20px auto;
+    padding: 10px;
+    background: white; /* El QR necesita fondo blanco */
+    display: inline-block;
+    border: 2px solid var(--color-brown-dark);
+}
+
+.qr-url {
+    font-size: 0.8em;
+    color: var(--color-brown-dark);
+    opacity: 0.7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 650px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+    
+    .hieroglyph-display {
+        font-size: 4em;
+    }
+
+    button {
+        width: 100%;
+    }
+}

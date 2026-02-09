@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda del Tesoro: La Revelación de los Jeroglíficos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tesoro de Egipto</h1>
+            <p id="station-info" class="papiro-texto"></p>
+        </header>
+
+        <main id="game-container">
+            <!-- Game content will be dynamically updated here -->
+            <div id="station-content" class="fade-in">
+                <div class="clue-area">
+                    <p class="clue-text">Descifra el mensaje sagrado:</p>
+                    <div id="hieroglyph-display" class="hieroglyph-display"></div>
+                </div>
+
+                <!-- Paso 1: Palabra Clave -->
+                <div id="keyword-step" class="step">
+                    <label for="keyword-input" class="papiro-texto">¿Qué representa este Jeroglífico? (Palabra Clave)</label>
+                    <input type="text" id="keyword-input" placeholder="Escribe la palabra...">
+                    <button onclick="checkKeyword()">Descifrar Pista</button>
+                    <p id="keyword-error" class="error-message"></p>
+                </div>
+
+                <!-- Paso 2: Pasos -->
+                <div id="steps-step" class="step hidden">
+                    <label for="steps-input" class="papiro-texto">¡Has acertado! Ahora, ¡A contar pasos!</label>
+                    <p id="steps-clue" class="clue-text"></p>
+                    <input type="text" id="steps-input" placeholder="Número de pasos aproximados...">
+                    <button onclick="checkSteps()">Avanzar a la Siguiente Estación</button>
+                    <p id="steps-error" class="error-message"></p>
+                </div>
+            </div>
+            
+            <!-- Final Screen -->
+            <div id="final-screen" class="hidden">
+                <h2>¡TESORO ENCONTRADO!</h2>
+                <p class="final-message">¡Felicidades, arqueólogo! El jeroglífico 🏺 te ha guiado hasta la meta final. ¡El tesoro te espera debajo de un Tomate dentro del huerto!</p>
+                <button id="share-button" onclick="openShareModal()">¡Comparte con tus amigos!</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Compartir (Código QR) -->
+    <div id="share-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeShareModal()">&times;</span>
+            <h3>¡Comparte la Aventura!</h3>
+            <p>Escanea este Código QR para que tus amigos jueguen:</p>
+            <div id="qrcode"></div>
+            <p class="qr-url">https://tujuego.github.io/busqueda-del-tesoro/</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
